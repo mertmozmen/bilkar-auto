@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araç detayı | Bilkar Auto</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header id="ustbar"></header>
+<div id="mobil-menu" class="mobil-menu"></div>
+<main>
+  <div class="ic" style="padding-top:28px;padding-bottom:80px" id="sayfa"></div>
+  <section class="bolum" style="padding-top:0" id="benzer-bolum"><div class="ic"><div class="bolum-baslik"><div><span class="ust">Vitrin</span><h2>Benzer araçlar</h2></div><a class="btn btn-cerceve" href="araclar.html">Tüm araçlar</a></div><div class="izgara" id="benzer"></div></div></section>
+</main>
+<footer id="footer"></footer>
+<nav id="mbar" class="mbar"></nav>
+<script src="assets/js/veri.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('id'); var a = Store.arac(id); var S = document.getElementById('sayfa'); var k = UI.kacis;
+  if (!a) { S.innerHTML = '<div class="bos"><h2 style="margin-bottom:10px">Araç bulunamadı</h2><p>Bu ilan kaldırılmış ya da satılmış olabilir.</p><a class="btn btn-ana" href="araclar.html" style="margin-top:20px">Vitrine dön</a></div>'; document.getElementById('benzer-bolum').style.display = 'none'; UI.baslat('araclar'); return; }
+  var b = UI.baslik(a); document.title = b + (a.paket ? ' ' + a.paket : '') + ' | Bilkar Auto';
+  var fotolar = a.fotolar || [];
+  var durumRozet = a.durum === 'satildi' ? '<span class="rozet">Satıldı</span>' : a.durum === 'rezerve' ? '<span class="rozet yesil">Rezerve</span>' : '';
+  var galeri = fotolar.length ? '<div class="ana"><img id="ana-foto" alt="' + k(b) + '">' + durumRozet + (fotolar.length > 1 ? '<button class="ok sol" id="ok-sol" aria-label="Önceki">' + UI.I.sol + '</button><button class="ok sag" id="ok-sag" aria-label="Sonraki">' + UI.I.sag + '</button>' : '') + '</div>' + (fotolar.length > 1 ? '<div class="kucukler" id="kucukler">' + fotolar.map(function (f, i) { return '<img data-ref="' + k(UI.kucukRef(f)) + '" data-i="' + i + '" alt="">'; }).join('') + '</div>' : '') : '<div class="ana"><div class="yok" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#A5ABB6"><span style="width:80px">' + UI.I.fotoYok + '</span></div></div>';
+  var spec = [['Yıl', a.yil], ['Kilometre', UI.km(a.km)], ['Yakıt', a.yakit], ['Vites', a.vites], ['Renk', a.renk], ['Kasa tipi', a.kasa], ['Motor', a.motor], ['Güç', a.guc], ['Konum', (a.ilce ? a.ilce + ' / ' : '') + 'Ankara'], ['İlan No', a.id]].filter(function (s) { return s[1]; }).map(function (s) { return '<div><b>' + s[0] + '</b>' + k(s[1]) + '</div>'; }).join('');
+  var mesaj = 'Merhaba, ' + b + (a.paket ? ' ' + a.paket : '') + ' (İlan No: ' + a.id + ') hakkında bilgi almak istiyorum.';
+  S.innerHTML = '<div class="kirinti"><a href="index.html">Ana sayfa</a> › <a href="araclar.html">Araçlar</a> › ' + k(b) + '</div>' +
+    '<div class="detay"><div><div class="galeri">' + galeri + '</div><div class="spec">' + spec + '</div>' + (a.aciklama ? '<h3 style="margin-top:32px">Açıklama</h3><div class="aciklama">' + k(a.aciklama) + '</div>' : '') + '</div>' +
+    '<aside class="ozet-kutu"><div class="soluk kucuk" style="font-weight:600;letter-spacing:.04em;text-transform:uppercase">' + k(a.marka) + '</div><h1 style="font-size:26px;margin-top:4px">' + k(b) + '</h1>' + (a.paket ? '<p class="soluk" style="margin-top:4px">' + k(a.paket) + '</p>' : '') + '<div class="fiyat">' + UI.fiyat(a.fiyat) + '</div>' +
+    '<div class="cipler"><span class="cip">' + k(a.yil) + '</span><span class="cip">' + UI.km(a.km) + '</span><span class="cip">' + k(a.yakit) + '</span><span class="cip">' + k(a.vites) + '</span></div>' +
+    '<div class="dugmeler"><a class="btn btn-ana" href="' + UI.telHref(UI.A.tel1) + '">' + UI.I.tel + ' ' + k(UI.A.tel1) + '</a><a class="btn btn-wa" href="' + UI.waHref(mesaj) + '" target="_blank" rel="noopener">' + UI.I.wa + ' WhatsApp\'tan sorun</a></div>' +
+    '<hr style="border:0;border-top:1px solid var(--cizgi);margin:22px 0"><h3 style="font-size:16px;margin-bottom:12px">Sizi arayalım</h3><form id="bilgi-form" class="form" style="grid-template-columns:1fr"><label class="alan">Adınız<input name="ad" required></label><label class="alan">Telefon<input name="tel" type="tel" required placeholder="05__ ___ __ __"></label><label class="alan">Notunuz<textarea name="mesaj" style="min-height:80px" placeholder="Takas, kredi, test sürüşü…"></textarea></label><button class="btn btn-koyu" type="submit">Gönder</button><div class="bildirim" id="bildirim">Teşekkürler, en kısa sürede sizi arayacağız.</div></form>' +
+    '<p class="kucuk soluk" style="margin-top:16px">' + k(UI.A.adres) + ', ' + k(UI.A.adres2) + '</p></aside></div>';
+  var ana = document.getElementById('ana-foto'); var aktif = 0;
+  function goster(i) { aktif = (i + fotolar.length) % fotolar.length; Store.fotoUrl(fotolar[aktif]).then(function (u) { ana.src = UI.yol(u); }); Array.prototype.forEach.call(document.querySelectorAll('#kucukler img'), function (im, j) { im.classList.toggle('aktif', j === aktif); }); }
+  if (ana) { goster(0); var kk = document.getElementById('kucukler'); if (kk) { UI.fotolariCoz(kk); kk.addEventListener('click', function (e) { if (e.target.dataset.i) goster(+e.target.dataset.i); }); document.getElementById('ok-sol').onclick = function () { goster(aktif - 1); }; document.getElementById('ok-sag').onclick = function () { goster(aktif + 1); }; var x0 = null; ana.parentNode.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true }); ana.parentNode.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) goster(aktif + (dx < 0 ? 1 : -1)); x0 = null; }); } }
+  document.getElementById('bilgi-form').addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(e.target); Store.talepEkle({ tur: 'arac', aracId: a.id, arac: b + (a.paket ? ' ' + a.paket : ''), ad: fd.get('ad'), tel: fd.get('tel'), mesaj: fd.get('mesaj') }); e.target.reset(); document.getElementById('bildirim').classList.add('goster'); });
+  var benzer = Store.araclar().filter(function (x) { return x.id !== a.id && x.durum !== 'satildi' && x.kategori === a.kategori; }).slice(0, 3);
+  if (benzer.length < 3) benzer = benzer.concat(Store.araclar().filter(function (x) { return x.id !== a.id && x.durum !== 'satildi' && benzer.indexOf(x) < 0; }).slice(0, 3 - benzer.length));
+  var bg = document.getElementById('benzer'); bg.innerHTML = benzer.map(UI.aracKart).join(''); UI.fotolariCoz(bg);
+  UI.baslat('araclar');
+})();
+</script>
+</body>
+</html>

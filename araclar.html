@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araçlar | Bilkar Auto</title>
+<meta name="description" content="Bilkar Auto vitrinindeki ikinci el otomobil, SUV, ticari araç ve motosikletler. Ankara Otonomi D6 Blok.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header id="ustbar"></header>
+<div id="mobil-menu" class="mobil-menu"></div>
+<main>
+  <div class="ic sayfa-bas">
+    <span class="ust">Vitrin</span>
+    <h1>Araçlar</h1>
+    <p>Vitrindeki tüm araçlar ekspertiz raporuyla birlikte sunulur. Beğendiğiniz aracı arayın ya da WhatsApp'tan sorun; aynı gün görüşme ayarlayalım.</p>
+  </div>
+  <div class="ic" style="padding-bottom:80px">
+    <form class="filtre" id="filtre" onsubmit="return false">
+      <input type="search" id="f-ara" placeholder="Marka, model ya da paket ara…" autocomplete="off">
+      <select id="f-kategori"><option value="">Tüm kategoriler</option><option value="otomobil">Otomobil</option><option value="suv">SUV & Arazi</option><option value="ticari">Ticari</option><option value="motosiklet">Motosiklet</option></select>
+      <select id="f-marka"><option value="">Tüm markalar</option></select>
+      <select id="f-yakit"><option value="">Yakıt (tümü)</option></select>
+      <select id="f-sira"><option value="yeni">Son eklenen</option><option value="fiyat-artan">Fiyat: artan</option><option value="fiyat-azalan">Fiyat: azalan</option><option value="yil-azalan">Yıl: yeniden eskiye</option><option value="km-artan">Kilometre: az → çok</option></select>
+    </form>
+    <div class="sonuc-bar"><span id="sonuc"></span><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="f-satilan" style="width:auto"> Satılanları da göster</label></div>
+    <div class="izgara" id="liste"></div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<nav id="mbar" class="mbar"></nav>
+<script src="assets/js/veri.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(function () {
+  var tum = Store.araclar();
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  function doldur(id, alan) { var s = $(id); var degerler = {}; tum.forEach(function (a) { if (a[alan]) degerler[a[alan]] = 1; }); Object.keys(degerler).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); }); }
+  doldur('f-marka', 'marka'); doldur('f-yakit', 'yakit');
+  if (q.get('kategori')) $('f-kategori').value = q.get('kategori');
+  if (q.get('marka')) $('f-marka').value = q.get('marka');
+  function norm(s) { return String(s || '').toLocaleLowerCase('tr'); }
+  function ciz() {
+    var ara = norm($('f-ara').value).trim(), kat = $('f-kategori').value, marka = $('f-marka').value, yakit = $('f-yakit').value, sira = $('f-sira').value, satilan = $('f-satilan').checked;
+    var l = tum.filter(function (a) {
+      if (!satilan && a.durum === 'satildi') return false;
+      if (kat && a.kategori !== kat) return false;
+      if (marka && a.marka !== marka) return false;
+      if (yakit && a.yakit !== yakit) return false;
+      if (ara && norm([a.marka, a.model, a.paket, a.yil, a.renk, a.kasa].join(' ')).indexOf(ara) < 0) return false;
+      return true;
+    });
+    var f = { 'fiyat-artan': function (a, b) { return (a.fiyat || 0) - (b.fiyat || 0); }, 'fiyat-azalan': function (a, b) { return (b.fiyat || 0) - (a.fiyat || 0); }, 'yil-azalan': function (a, b) { return (b.yil || 0) - (a.yil || 0); }, 'km-artan': function (a, b) { return (a.km || 0) - (b.km || 0); } }[sira];
+    if (f) l = l.slice().sort(f);
+    l.sort(function (a, b) { return (a.durum === 'satildi') - (b.durum === 'satildi'); });
+    $('sonuc').textContent = l.length ? l.length + ' araç listeleniyor' : 'Bu ölçütlere uyan araç yok';
+    var g = $('liste'); g.innerHTML = l.map(UI.aracKart).join('') || '<div class="bos" style="grid-column:1/-1">Aradığınız araç şu an vitrinde yok. Bize söyleyin, bulup haber verelim.</div>'; UI.fotolariCoz(g);
+  }
+  ['f-ara', 'f-kategori', 'f-marka', 'f-yakit', 'f-sira', 'f-satilan'].forEach(function (id) { $(id).addEventListener('input', ciz); $(id).addEventListener('change', ciz); });
+  ciz(); UI.baslat('araclar');
+})();
+</script>
+</body>
+</html>

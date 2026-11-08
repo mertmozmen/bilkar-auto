@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Bilkar Auto — Otonomi, Ankara</title>
+<meta name="description" content="Bilkar Auto: Otonomi Oto Galericileri Sitesi D6 Blok No:24, Akyurt / Ankara. Telefon, WhatsApp, çalışma saatleri ve harita.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header id="ustbar"></header>
+<div id="mobil-menu" class="mobil-menu"></div>
+<main>
+  <div class="ic sayfa-bas">
+    <span class="ust">İletişim</span>
+    <h1>Bize ulaşın</h1>
+    <p>Arayın, yazın ya da gelin. Otonomi'de D6 Blok'tayız; araçları yerinde görmek için randevu gerekmez.</p>
+  </div>
+  <div class="ic" style="padding-bottom:80px">
+    <div class="iletisim">
+      <div>
+        <div class="bilgi-liste" id="bilgiler"></div>
+        <hr style="border:0;border-top:1px solid var(--cizgi);margin:32px 0">
+        <h3 style="margin-bottom:6px">Mesaj bırakın</h3>
+        <p class="soluk kucuk" style="margin-bottom:16px">Mesai saatleri içinde en geç bir saat içinde dönüş yaparız.</p>
+        <form class="form" id="form">
+          <label class="alan">Adınız<input name="ad" required></label>
+          <label class="alan">Telefon<input name="tel" type="tel" required placeholder="05__ ___ __ __"></label>
+          <label class="alan tam">Konu<select name="konu"><option>Araç hakkında bilgi</option><option>Aracımı satmak istiyorum</option><option>Takas</option><option>Kredi / finansman</option><option>Diğer</option></select></label>
+          <label class="alan tam">Mesajınız<textarea name="mesaj" required></textarea></label>
+          <div class="tam"><button class="btn btn-ana" type="submit">Gönder</button></div>
+          <div class="bildirim tam" id="bildirim">Mesajınız alındı, teşekkürler. En kısa sürede sizi arayacağız.</div>
+        </form>
+      </div>
+      <div class="harita"><iframe id="harita" title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<nav id="mbar" class="mbar"></nav>
+<script src="assets/js/veri.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(function () {
+  var A = UI.A, k = UI.kacis, I = UI.I;
+  var b = [];
+  b.push('<div class="bilgi"><div class="ikon">' + I.pin + '</div><div><b>Adres</b><a href="' + UI.haritaHref() + '" target="_blank" rel="noopener">' + k(A.adres) + '<br>' + k(A.adres2) + '</a></div></div>');
+  b.push('<div class="bilgi"><div class="ikon">' + I.tel + '</div><div><b>Telefon</b><a href="' + UI.telHref(A.tel1) + '">' + k(A.tel1) + '</a>' + (A.tel2 ? '<br><a href="' + UI.telHref(A.tel2) + '">' + k(A.tel2) + '</a>' : '') + '</div></div>');
+  b.push('<div class="bilgi"><div class="ikon">' + I.wa + '</div><div><b>WhatsApp</b><a href="' + UI.waHref('Merhaba, bilgi almak istiyorum.') + '" target="_blank" rel="noopener">Mesaj gönderin</a></div></div>');
+  if (A.eposta) b.push('<div class="bilgi"><div class="ikon">' + I.mail + '</div><div><b>E-posta</b><a href="mailto:' + k(A.eposta) + '">' + k(A.eposta) + '</a></div></div>');
+  b.push('<div class="bilgi"><div class="ikon">' + I.saat + '</div><div><b>Çalışma saatleri</b>' + (A.saatler || []).map(function (s) { return k(s[0]) + ': ' + k(s[1]); }).join('<br>') + '</div></div>');
+  document.getElementById('bilgiler').innerHTML = b.join('');
+  document.getElementById('harita').src = 'https://www.google.com/maps?q=' + encodeURIComponent(A.harita || (A.adres + ' ' + A.adres2)) + '&z=15&output=embed';
+  document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); var fd = new FormData(e.target); Store.talepEkle({ tur: 'iletisim', ad: fd.get('ad'), tel: fd.get('tel'), konu: fd.get('konu'), mesaj: fd.get('mesaj') }); e.target.reset(); document.getElementById('bildirim').classList.add('goster'); });
+  UI.baslat('iletisim');
+})();
+</script>
+</body>
+</html>
