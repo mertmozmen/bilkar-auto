@@ -10,14 +10,20 @@
 <meta property="og:image" content="https://mertmozmen.github.io/bilkar-auto/assets/img/tarihce/otonomi-vitrin.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css?v=4">
-<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=5">
 </head>
 <body>
 <header id="ustbar"></header>
 <div id="mobil-menu" class="mobil-menu"></div>
 <main>
   <section class="hero">
-    <img class="arka" src="assets/img/tarihce/otonomi-vitrin.jpg" alt="Bilkar Auto, Otonomi vitrini" fetchpriority="high">
+    <div class="kapak">
+    <picture>
+      <source media="(max-width:700px)" srcset="assets/video/kapak-mobil.jpg">
+      <img class="arka" src="assets/video/kapak.jpg" alt="Bilkar Otomotiv, Otonomi vitrininin drone görüntüsü" fetchpriority="high">
+    </picture>
+    <video class="arka" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
     <div class="ic">
       <span class="ust" id="hero-ust"></span>
       <h1 id="hero-baslik"></h1>
@@ -122,6 +128,17 @@
   document.getElementById('hero-baslik').textContent = A.heroBaslik;
   document.getElementById('hero-alt').textContent = A.heroAlt;
   document.getElementById('hero-yol').href = UI.haritaHref();
+  // Kapak videosu: başı sonu birleşen drone döngüsü. Veri tasarrufu ya da "hareketi azalt" açıksa yalnız fotoğraf kalır.
+  (function () {
+    var v = document.getElementById('hero-video'), ag = navigator.connection || {};
+    if (ag.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.muted = true;
+    v.addEventListener('playing', function () { v.classList.add('hazir'); });
+    v.src = 'assets/video/' + (matchMedia('(max-width:700px)').matches ? 'kapak-mobil' : 'kapak') + '.mp4';
+    function oynat() { var p = v.play(); if (p) p.catch(function () {}); }
+    oynat();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) oynat(); else v.pause(); }).observe(v);
+  })();
   var t = document.getElementById('cta-tel'); t.href = UI.telHref(A.tel1); t.innerHTML = UI.I.tel + ' ' + UI.kacis(A.tel1);
   var w = document.getElementById('cta-wa'); w.href = UI.waHref('Merhaba, aradığım araç hakkında yardım almak istiyorum.'); w.innerHTML = UI.I.wa + ' WhatsApp';
   var k = UI.kacis, IC = Store.icerik();
