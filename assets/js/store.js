@@ -3,29 +3,40 @@
    panelden yüklenen fotoğraflar IndexedDB'de. Canlıya geçişte bu dosyadaki
    fonksiyonlar Supabase (veya Hostinger PHP) uçlarına bağlanır; sayfalar değişmez. */
 window.Store = (function () {
-  var K = { ayarlar: 'bilkar.ayarlar', araclar: 'bilkar.araclar', talepler: 'bilkar.talepler' };
+  var K = { ayarlar: 'bilkar.ayarlar', araclar: 'bilkar.araclar', talepler: 'bilkar.talepler', icerik: 'bilkar.icerik', hareketler: 'bilkar.hareketler' };
   var seed = window.BILKAR_SEED || { ayarlar: {}, araclar: [] };
   function oku(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function yaz(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  function yeniId(on) { return on + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
   function kopya(v) { return JSON.parse(JSON.stringify(v)); }
 
   function ayarlar() { return Object.assign({}, kopya(seed.ayarlar), oku(K.ayarlar) || {}); }
   function ayarlarKaydet(a) { yaz(K.ayarlar, a); }
 
+  /* Site içeriği: tarihçe, hizmet kartları, sık sorulanlar */
+  function icerik() { return Object.assign({}, kopya(seed.icerik || {}), oku(K.icerik) || {}); }
+  function icerikKaydet(v) { yaz(K.icerik, v); }
+
+  /* Panelde yapılan işlemlerin kaydı (son 100) */
+  function hareketler() { return oku(K.hareketler) || []; }
+  function hareketEkle(metin) { var l = hareketler(); l.unshift({ tarih: Date.now(), metin: metin }); yaz(K.hareketler, l.slice(0, 100)); }
+
   function araclar() { var v = oku(K.araclar); return Array.isArray(v) ? v : kopya(seed.araclar); }
+  /* Ziyaretçiye açık liste: taslaklar görünmez */
+  function vitrin() { return araclar().filter(function (a) { return a.durum !== 'taslak'; }); }
   function arac(id) { return araclar().find(function (a) { return a.id === id; }) || null; }
   function aracKaydet(a) {
     var l = araclar(); var i = l.findIndex(function (x) { return x.id === a.id; });
     a.guncelleme = Date.now();
-    if (i >= 0) l[i] = a; else { a.id = a.id || 'a' + Date.now().toString(36); a.olusturma = Date.now(); l.unshift(a); }
+    if (i >= 0) l[i] = a; else { a.id = a.id || yeniId('a'); a.olusturma = Date.now(); l.unshift(a); }
     yaz(K.araclar, l); return a;
   }
   function aracSil(id) { yaz(K.araclar, araclar().filter(function (a) { return a.id !== id; })); }
   function aracSirala(ids) { var l = araclar(); l.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); }); yaz(K.araclar, l); }
-  function sifirla() { localStorage.removeItem(K.araclar); localStorage.removeItem(K.ayarlar); localStorage.removeItem(K.talepler); }
+  function sifirla() { Object.keys(K).forEach(function (k) { localStorage.removeItem(K[k]); }); }
 
   function talepler() { return oku(K.talepler) || []; }
-  function talepEkle(t) { var l = talepler(); t.id = 't' + Date.now().toString(36); t.tarih = Date.now(); t.durum = 'yeni'; l.unshift(t); yaz(K.talepler, l); return t; }
+  function talepEkle(t) { var l = talepler(); t.id = yeniId('t'); t.tarih = Date.now(); t.durum = t.durum || 'yeni'; l.unshift(t); yaz(K.talepler, l); return t; }
   function talepGuncelle(t) { var l = talepler(); var i = l.findIndex(function (x) { return x.id === t.id; }); if (i >= 0) l[i] = t; yaz(K.talepler, l); }
   function talepSil(id) { yaz(K.talepler, talepler().filter(function (t) { return t.id !== id; })); }
 
@@ -63,10 +74,34 @@ window.Store = (function () {
   }
   function fotoSayisi() { return db().then(function (d) { return new Promise(function (res) { var r = d.transaction('foto').objectStore('foto').count(); r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(0); }; }); }); }
 
-  function disaAktar() { return { surum: 1, tarih: new Date().toISOString(), ayarlar: ayarlar(), araclar: araclar(), talepler: talepler() }; }
-  function iceAktar(o) { if (!o || !Array.isArray(o.araclar)) throw new Error('Geçersiz yedek dosyası'); yaz(K.araclar, o.araclar); if (o.ayarlar) yaz(K.ayarlar, o.ayarlar); if (o.talepler) yaz(K.talepler, o.talepler); }
+  /* Yedek, panelden yüklenen fotoğrafları da içerir */
+  function idbRefler() {
+    var r = {}; function ekle(x) { if (x && x.indexOf('idb:') === 0) r[x] = 1; }
+    araclar().forEach(function (a) { (a.fotolar || []).forEach(ekle); }); (icerik().tarihce || []).forEach(function (t) { ekle(t.foto); });
+    return Object.keys(r);
+  }
+  function fotoBlob(ref) { return db().then(function (d) { return new Promise(function (res) { var r = d.transaction('foto').objectStore('foto').get(ref); r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); }; }); }); }
+  function dataUrl(blob) { return new Promise(function (res, rej) { var f = new FileReader(); f.onload = function () { res(f.result); }; f.onerror = function () { rej(f.error); }; f.readAsDataURL(blob); }); }
+  function disaAktar() {
+    var refs = idbRefler();
+    return Promise.all(refs.map(function (r) { return fotoBlob(r).then(function (b) { return b ? dataUrl(b) : null; }); })).then(function (l) {
+      var f = {}; refs.forEach(function (r, i) { if (l[i]) f[r] = l[i]; });
+      return { surum: 2, tarih: new Date().toISOString(), ayarlar: ayarlar(), icerik: icerik(), araclar: araclar(), talepler: talepler(), hareketler: hareketler(), fotolar: f };
+    });
+  }
+  function iceAktar(o) {
+    if (!o || !Array.isArray(o.araclar)) return Promise.reject(new Error('Geçersiz yedek dosyası'));
+    var f = o.fotolar || {}; var adlar = Object.keys(f).filter(function (r) { return r.indexOf('idb:') === 0 && /^data:image\//.test(f[r]); });
+    return Promise.all(adlar.map(function (r) { return fetch(f[r]).then(function (x) { return x.blob(); }); })).then(function (bl) {
+      if (!bl.length) return;
+      return db().then(function (d) { return new Promise(function (res, rej) { var tx = d.transaction('foto', 'readwrite'); bl.forEach(function (b, i) { tx.objectStore('foto').put(b, adlar[i]); }); tx.oncomplete = res; tx.onerror = function () { rej(tx.error); }; }); });
+    }).then(function () {
+      yaz(K.araclar, o.araclar);
+      ['ayarlar', 'icerik', 'talepler', 'hareketler'].forEach(function (k) { if (o[k]) yaz(K[k], o[k]); });
+    });
+  }
 
-  return { MOD: 'yerel', ayarlar: ayarlar, ayarlarKaydet: ayarlarKaydet, araclar: araclar, arac: arac, aracKaydet: aracKaydet, aracSil: aracSil, aracSirala: aracSirala, sifirla: sifirla,
+  return { MOD: 'yerel', ayarlar: ayarlar, ayarlarKaydet: ayarlarKaydet, icerik: icerik, icerikKaydet: icerikKaydet, hareketler: hareketler, hareketEkle: hareketEkle, araclar: araclar, vitrin: vitrin, arac: arac, aracKaydet: aracKaydet, aracSil: aracSil, aracSirala: aracSirala, sifirla: sifirla,
     talepler: talepler, talepEkle: talepEkle, talepGuncelle: talepGuncelle, talepSil: talepSil,
     fotoKaydet: fotoKaydet, fotoSil: fotoSil, fotoUrl: fotoUrl, fotoSayisi: fotoSayisi, disaAktar: disaAktar, iceAktar: iceAktar };
 })();

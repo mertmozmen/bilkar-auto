@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bilkar Auto | Ankara Otonomi'de 1971'den beri güvenilir ikinci el araç</title>
-<meta name="description" content="Bilkar Auto — Murat Bilecen ve Bahri Bilecen. 1971'den beri otomotivde, Ankara Otonomi D6 Blok'ta ekspertizli, şeffaf fiyatlı ikinci el otomobil, SUV ve ticari araç.">
+<title>Bilkar Auto | Ankara Otonomi'de ikinci el araç, 1971'den beri</title>
+<meta name="description" content="Bilkar Auto — Murat Bilecen ve Bahri Bilecen. 1971'den beri otomotivde. Ankara Otonomi D6 Blok'ta ikinci el otomobil, SUV ve hafif ticari araç satışı.">
 <meta property="og:title" content="Bilkar Auto | 1971'den beri">
-<meta property="og:description" content="Ankara Otonomi'de üç kuşaktır güvenilir ikinci el araç.">
-<meta property="og:image" content="assets/img/tarihce/otonomi-vitrin.jpg">
+<meta property="og:description" content="Ankara Otonomi'de üç kuşaktır araç alım satımı.">
+<meta property="og:image" content="https://mertmozmen.github.io/bilkar-auto/assets/img/tarihce/otonomi-vitrin.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/fonts.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body>
 <header id="ustbar"></header>
@@ -28,10 +28,18 @@
       </div>
     </div>
   </section>
+  <form class="hizli-ara" id="hizli" action="araclar.html" role="search">
+    <div class="ic">
+      <label class="alan">Kategori<select name="kategori"><option value="">Tümü</option><option value="otomobil">Otomobil</option><option value="suv">SUV &amp; Arazi</option><option value="ticari">Hafif ticari</option><option value="motosiklet">Motosiklet</option></select></label>
+      <label class="alan">Marka<select name="marka" id="h-marka"><option value="">Tümü</option></select></label>
+      <label class="alan">En yüksek fiyat<select name="enfiyat"><option value="">Sınır yok</option><option value="500000">500.000 ₺</option><option value="750000">750.000 ₺</option><option value="1000000">1.000.000 ₺</option><option value="1250000">1.250.000 ₺</option><option value="1500000">1.500.000 ₺</option><option value="2000000">2.000.000 ₺</option></select></label>
+      <button class="btn btn-ana" type="submit" id="h-ara">Araçları göster</button>
+    </div>
+  </form>
   <section class="rakamlar">
     <div><b>1971</b><span>Elmadağ'da Tofaş bayiliğiyle başlangıç</span></div>
-    <div><b>3 kuşak</b><span>Bahri, Murat ve Bahri Bilecen</span></div>
-    <div><b id="rakam-arac">—</b><span>Araç şu an vitrinde</span></div>
+    <div><b>1990</b><span>Spot pazarlama ve 0 km araç satışı başlar</span></div>
+    <div><b id="rakam-arac">22</b><span>Araç şu an vitrinde</span></div>
     <div><b>Otonomi</b><span>D6 Blok, Akyurt / Ankara</span></div>
   </section>
 
@@ -42,46 +50,61 @@
         <a class="btn btn-cerceve" href="araclar.html">Tüm araçlar</a>
       </div>
       <div class="izgara gorunum" id="one-cikanlar"></div>
-    </div>
-  </section>
-
-  <section class="bolum" style="padding-top:0">
-    <div class="ic">
-      <div class="bolum-baslik gorunum"><div><span class="ust">Neden Bilkar</span><h2>Elli yılı aşan bir alışkanlık: açık konuşmak</h2></div></div>
-      <div class="ozellikler gorunum">
-        <div class="ozellik"><div class="ikon" data-ikon="kalkan"></div><h3>Ekspertiz raporuyla teslim</h3><p>Vitrine giren her araç bağımsız ekspertizden geçer; boya, değişen ve hasar kaydı ilk görüşmede masaya konur.</p></div>
-        <div class="ozellik"><div class="ikon" data-ikon="el"></div><h3>Fiyatı söylediğimiz gibi</h3><p>İlanda ne yazıyorsa odur. Gizli masraf, son dakika "farkı" ya da sürpriz dosya ücreti yoktur.</p></div>
-        <div class="ozellik"><div class="ikon" data-ikon="takas"></div><h3>Takas imkânı</h3><p>Mevcut aracınızı değerinde sayar, aradaki farkı birlikte planlarız. Aynı gün noter işlemi mümkündür.</p></div>
-        <div class="ozellik"><div class="ikon" data-ikon="banka"></div><h3>Kredi ve finansman desteği</h3><p>Anlaşmalı bankalarla taşıt kredisi başvurunuzu galeride tamamlar, evrak ve işlemleri sizin adınıza takip ederiz.</p></div>
-      </div>
+      <div class="kategoriler gorunum" id="kategoriler"></div>
     </div>
   </section>
 
   <section class="bolum koyu-bolum">
-    <div class="ic tarihce">
+    <div class="ic tarihce ust-hiza">
       <figure class="foto gorunum" style="margin:0">
-        <img src="assets/img/tarihce/1971-murat124.jpg" alt="1971, Dilek Ticaret — Türkiye'nin 003 numaralı Tofaş bayisi" loading="lazy">
-        <figcaption>1971 · Dilek Ticaret, Elmadağ — Türkiye'nin 003 numaralı Tofaş bayisi</figcaption>
+        <img src="assets/img/tarihce/1971-murat124.jpg" alt="1971, Dilek Ticaret. Türkiye'nin 003 numaralı Tofaş bayisi" loading="lazy">
+        <figcaption>1971 · Dilek Ticaret, Elmadağ. Türkiye'nin 003 numaralı Tofaş bayisi</figcaption>
       </figure>
       <div class="gorunum">
         <span class="ust">Tarihçe</span>
-        <h2>Murat 124'lerden bugüne, aynı aile</h2>
-        <p class="soluk" style="margin-top:16px;font-size:17px">Bahri Bilecen 1971'de Elmadağ'a Murat 124'leri getiren bayiyi kurduğunda, oğlu Murat henüz 11 yaşındaydı. Bugün o çocuk, kendi oğlu Bahri'yle birlikte Otonomi'deki vitrinin başında.</p>
-        <ul class="zaman">
-          <li><b>1971</b><p>Dilek Ticaret, Elmadağ Tofaş yetkili bayisi olarak açılır; Murat 124 ve BMC satışı.</p></li>
-          <li><b>1989</b><p>Murat Bilecen, Bilkar Otomotiv'i kurar; ORMAK A.Ş. bünyesindeki Tofaş-Fiat bayi ağında yıllar.</p></li>
-          <li><b>2016</b><p>Bil-Kar yılları: Ankara'da ikinci el galericiliğinde tanınan bir isim.</p></li>
-          <li><b>Bugün</b><p>Otonomi D6 Blok'ta Murat ve Bahri Bilecen; ekspertizli, şeffaf fiyatlı vitrin.</p></li>
-        </ul>
-        <a class="btn btn-beyaz" href="hakkimizda.html" style="margin-top:8px">Hikâyemizi okuyun</a>
+        <h2>1971'den bugüne aynı aile</h2>
+        <ul class="zaman" id="zaman"></ul>
+        <a class="btn btn-beyaz" href="hakkimizda.html" style="margin-top:8px">Tarihçenin tamamı</a>
       </div>
     </div>
   </section>
 
   <section class="bolum">
     <div class="ic">
+      <div class="bolum-baslik gorunum"><div><span class="ust">Nasıl çalışıyoruz</span><h2>Alırken bilmeniz gerekenler</h2></div></div>
+      <div class="ozellikler gorunum" id="hizmetler"></div>
+      <ol class="adimlar gorunum">
+        <li><b>Aracı seçin</b><p>Vitrine göz atın, beğendiğiniz ilan için arayın ya da yazın.</p></li>
+        <li><b>Yerinde görün</b><p>Otonomi D6 Blok'ta aracı inceleyin, sorularınızı sorun.</p></li>
+        <li><b>Raporu inceleyin</b><p>Ekspertiz ve hasar bilgisini birlikte gözden geçirelim.</p></li>
+        <li><b>Noterde devralın</b><p>Ödeme ve evrak tamamlanınca noter satışıyla aracı teslim alın.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bolum" style="padding-top:0">
+    <div class="ic ikili">
+      <div class="gorunum">
+        <span class="ust">Sık sorulanlar</span><h2>Merak edilenler</h2>
+        <div class="sss" id="sss"></div>
+      </div>
+      <aside class="sat-kutu gorunum">
+        <h3>Aracınızı satmak mı istiyorsunuz?</h3>
+        <p>Marka, model, yıl ve kilometreyi yazın; değerlendirip size dönelim. Takas için de aynı formu kullanabilirsiniz.</p>
+        <a class="btn btn-ana" href="arac-sat.html">Aracımı değerlendirin</a>
+        <hr>
+        <h3>Vitrine gelin</h3>
+        <p id="adres"></p>
+        <div id="saatler" class="saatler"></div>
+        <a class="btn btn-beyaz" id="yol2" href="#" target="_blank" rel="noopener">Yol tarifi alın</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bolum" style="padding-top:0">
+    <div class="ic">
       <div class="cta gorunum">
-        <div><span class="ust">İletişim</span><h2>Aklınızdaki aracı birlikte bulalım.</h2><p class="soluk" style="margin-top:10px">Vitrinde olmayan bir araç mı arıyorsunuz? Söyleyin, ağımızdan bulup haber verelim.</p></div>
+        <div><span class="ust">İletişim</span><h2>Aradığınız araç vitrinde yok mu?</h2><p class="soluk" style="margin-top:10px">Marka, model ve bütçenizi söyleyin; uygun araç geldiğinde haber verelim.</p></div>
         <div class="dugmeler"><a class="btn btn-ana" id="cta-tel" href="#"></a><a class="btn btn-wa" id="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </div>
@@ -89,9 +112,9 @@
 </main>
 <footer id="footer"></footer>
 <nav id="mbar" class="mbar"></nav>
-<script src="assets/js/veri.js"></script>
-<script src="assets/js/store.js"></script>
-<script src="assets/js/ui.js"></script>
+<script src="assets/js/veri.js?v=4"></script>
+<script src="assets/js/store.js?v=4"></script>
+<script src="assets/js/ui.js?v=4"></script>
 <script>
 (function () {
   var A = UI.A;
@@ -101,9 +124,21 @@
   document.getElementById('hero-yol').href = UI.haritaHref();
   var t = document.getElementById('cta-tel'); t.href = UI.telHref(A.tel1); t.innerHTML = UI.I.tel + ' ' + UI.kacis(A.tel1);
   var w = document.getElementById('cta-wa'); w.href = UI.waHref('Merhaba, aradığım araç hakkında yardım almak istiyorum.'); w.innerHTML = UI.I.wa + ' WhatsApp';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ikon]'), function (e) { e.innerHTML = UI.I[e.getAttribute('data-ikon')]; });
-  var l = Store.araclar(); var vit = l.filter(function (a) { return a.durum !== 'satildi'; });
+  var k = UI.kacis, IC = Store.icerik();
+  var vit = Store.vitrin().filter(function (a) { return a.durum !== 'satildi'; });
   document.getElementById('rakam-arac').textContent = vit.length;
+  document.getElementById('hizmetler').innerHTML = (IC.hizmetler || []).map(function (h) { return '<div class="ozellik"><div class="ikon">' + (UI.I[h.ikon] || UI.I.kalkan) + '</div><h3>' + k(h.baslik) + '</h3><p>' + k(h.metin) + '</p></div>'; }).join('');
+  document.getElementById('zaman').innerHTML = (IC.tarihce || []).map(function (t) { return '<li><b>' + k(t.yil) + '</b><p>' + k(t.kisa || t.metin) + '</p></li>'; }).join('');
+  document.getElementById('sss').innerHTML = (IC.sss || []).map(function (s) { return '<details><summary>' + k(s.soru) + '</summary><p>' + k(s.cevap) + '</p></details>'; }).join('');
+  document.getElementById('adres').innerHTML = k(A.adres) + '<br>' + k(A.adres2);
+  document.getElementById('yol2').href = UI.haritaHref();
+  document.getElementById('saatler').innerHTML = (A.saatler || []).map(function (s) { return '<div><span>' + k(s[0]) + '</span><b>' + k(s[1]) + '</b></div>'; }).join('');
+  var markalar = {}; vit.forEach(function (a) { markalar[a.marka] = 1; });
+  document.getElementById('h-marka').insertAdjacentHTML('beforeend', Object.keys(markalar).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (m) { return '<option>' + k(m) + '</option>'; }).join(''));
+  var hf = document.getElementById('hizli');
+  function hizliSay() { var kt = hf.kategori.value, m = hf.marka.value, f = +hf.enfiyat.value; var n = vit.filter(function (a) { return (!kt || a.kategori === kt) && (!m || a.marka === m) && (!f || (a.fiyat && a.fiyat <= f)); }).length; document.getElementById('h-ara').textContent = n ? n + ' aracı göster' : 'Uygun araç yok'; }
+  hf.addEventListener('change', hizliSay); hizliSay();
+  document.getElementById('kategoriler').innerHTML = [['otomobil', 'Otomobil'], ['suv', 'SUV & Arazi'], ['ticari', 'Hafif ticari'], ['motosiklet', 'Motosiklet']].map(function (c) { var n = vit.filter(function (a) { return a.kategori === c[0]; }).length; return n ? '<a href="araclar.html?kategori=' + c[0] + '"><b>' + k(c[1]) + '</b><span>' + n + ' araç</span></a>' : ''; }).join('');
   var one = vit.filter(function (a) { return a.one; }); if (one.length < 6) one = one.concat(vit.filter(function (a) { return !a.one; }).slice(0, 6 - one.length));
   var g = document.getElementById('one-cikanlar'); g.innerHTML = one.slice(0, 6).map(UI.aracKart).join('') || '<div class="bos">Vitrinde araç yok.</div>'; UI.fotolariCoz(g);
   UI.baslat('anasayfa');

@@ -24,20 +24,23 @@ window.UI = (function () {
   };
   function fiyat(n) { return n ? new Intl.NumberFormat('tr-TR').format(n) + ' ₺' : 'Fiyat için arayın'; }
   function km(n) { return (n === null || n === undefined || n === '') ? '—' : new Intl.NumberFormat('tr-TR').format(n) + ' km'; }
-  function telHref(s) { var d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '0') d = '90' + d.slice(1); if (d.length === 10) d = '90' + d; return 'tel:+' + d; }
-  function waHref(mesaj) { var n = String(A.whatsapp || A.tel1 || '').replace(/\D/g, ''); if (n.length === 11 && n[0] === '0') n = '90' + n.slice(1); if (n.length === 10) n = '90' + n; return 'https://wa.me/' + n + (mesaj ? '?text=' + encodeURIComponent(mesaj) : ''); }
+  function telNo(s) { var d = String(s || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '0') d = '90' + d.slice(1); if (d.length === 10) d = '90' + d; return d; }
+  function telHref(s) { return 'tel:+' + telNo(s); }
+  function waKisi(tel, mesaj) { return 'https://wa.me/' + telNo(tel) + (mesaj ? '?text=' + encodeURIComponent(mesaj) : ''); }
+  function waHref(mesaj) { return waKisi(A.whatsapp || A.tel1, mesaj); }
   function haritaHref() { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(A.harita || (A.adres + ' ' + A.adres2)); }
   function kacis(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function baslik(a) { return [a.yil, a.marka, a.model].filter(Boolean).join(' '); }
   function kucukRef(ref) { var m = /^assets\/img\/araclar\/(\d+)\.jpg$/.exec(ref || ''); return m ? 'assets/img/araclar/' + m[1] + '-k.jpg' : ref; }
-  function yol(ref) { return (ref && ref.indexOf('idb:') !== 0) ? KOK + ref : ref; }
+  function yol(ref) { return (ref && !/^(idb:|blob:|data:|https?:)/.test(ref)) ? KOK + ref : ref; }
 
   function logo(beyaz) {
     return '<a class="logo' + (beyaz ? ' beyaz' : '') + '" href="' + KOK + 'index.html" aria-label="' + kacis(A.firma) + '"><span class="ad">BİLKAR</span><span class="alt"><b>AUTO</b><span>' + kacis(A.slogan || "1971'den beri") + '</span></span></a>';
   }
-  var sayfalar = [['araclar', 'araclar.html', 'Araçlar'], ['hakkimizda', 'hakkimizda.html', 'Hakkımızda'], ['iletisim', 'iletisim.html', 'İletişim']];
+  var sayfalar = [['araclar', 'araclar.html', 'Araçlar'], ['arac-sat', 'arac-sat.html', 'Aracınızı Satın'], ['hakkimizda', 'hakkimizda.html', 'Hakkımızda'], ['iletisim', 'iletisim.html', 'İletişim']];
   function ustbar(aktif) {
     var h = document.getElementById('ustbar'); if (!h) return;
+    if (A.duyuru && !document.getElementById('duyuru')) { var dy = document.createElement('div'); dy.id = 'duyuru'; dy.className = 'duyuru'; dy.textContent = A.duyuru; h.parentNode.insertBefore(dy, h); }
     var links = sayfalar.map(function (s) { return '<a href="' + KOK + s[1] + '"' + (aktif === s[0] ? ' class="aktif"' : '') + '>' + s[2] + '</a>'; }).join('');
     h.className = 'ustbar';
     h.innerHTML = '<div class="ic">' + logo() + '<nav class="menu">' + links + '</nav><div class="ustbar-sag"><a class="btn btn-koyu btn-k" href="' + telHref(A.tel1) + '">' + I.tel + kacis(A.tel1) + '</a><button class="hamburger" aria-label="Menü" id="hamburger">' + I.menu + '</button></div></div>';
@@ -63,7 +66,7 @@ window.UI = (function () {
     if (A.otonomi) sosyal += '<li><a href="' + kacis(A.otonomi) + '" target="_blank" rel="noopener">Otonomi mağazamız</a></li>';
     if (A.sahibinden) sosyal += '<li><a href="' + kacis(A.sahibinden) + '" target="_blank" rel="noopener">sahibinden.com</a></li>';
     f.innerHTML = '<div class="ic"><div class="footer-izgara"><div>' + logo(true) + '<p class="kucuk" style="margin-top:16px;max-width:36ch">' + kacis(A.kisaMetin) + '</p></div>' +
-      '<div><h4>Site</h4><ul><li><a href="' + KOK + 'index.html">Ana Sayfa</a></li><li><a href="' + KOK + 'araclar.html">Araçlar</a></li><li><a href="' + KOK + 'hakkimizda.html">Hakkımızda</a></li><li><a href="' + KOK + 'iletisim.html">İletişim</a></li></ul></div>' +
+      '<div><h4>Site</h4><ul><li><a href="' + KOK + 'index.html">Ana Sayfa</a></li><li><a href="' + KOK + 'araclar.html">Araçlar</a></li><li><a href="' + KOK + 'arac-sat.html">Aracınızı Satın</a></li><li><a href="' + KOK + 'hakkimizda.html">Hakkımızda</a></li><li><a href="' + KOK + 'iletisim.html">İletişim</a></li></ul></div>' +
       '<div><h4>Bizi takip edin</h4><ul>' + (sosyal || '<li class="soluk">—</li>') + '</ul></div>' +
       '<div><h4>İletişim</h4><ul><li><a href="' + telHref(A.tel1) + '">' + kacis(A.tel1) + '</a></li>' + (A.tel2 ? '<li><a href="' + telHref(A.tel2) + '">' + kacis(A.tel2) + '</a></li>' : '') + (A.eposta ? '<li><a href="mailto:' + kacis(A.eposta) + '">' + kacis(A.eposta) + '</a></li>' : '') + '<li><a href="' + haritaHref() + '" target="_blank" rel="noopener">' + kacis(A.adres) + '<br>' + kacis(A.adres2) + '</a></li></ul></div></div>' +
       '<div class="footer-alt"><span>© ' + new Date().getFullYear() + ' ' + kacis(A.firma) + ' · ' + kacis(A.tescil) + '</span><span><a href="' + KOK + 'kvkk.html">KVKK Aydınlatma</a> · <a href="' + KOK + 'panel/">Yönetim</a></span></div></div>';
@@ -87,6 +90,35 @@ window.UI = (function () {
     Array.prototype.forEach.call(els, function (e) { io.observe(e); });
     setTimeout(function () { Array.prototype.forEach.call(els, function (e) { e.classList.add('gel'); }); }, 1800);
   }
+  /* Ekspertiz: araç şeması (sitede salt okunur, panelde dokunarak değişir) */
+  var PARCALAR = [['on-tampon', 'Ön tampon'], ['kaput', 'Kaput'], ['tavan', 'Tavan'], ['bagaj', 'Bagaj'], ['arka-tampon', 'Arka tampon'],
+    ['sol-on-camurluk', 'Sol ön çamurluk'], ['sol-on-kapi', 'Sol ön kapı'], ['sol-arka-kapi', 'Sol arka kapı'], ['sol-arka-camurluk', 'Sol arka çamurluk'],
+    ['sag-on-camurluk', 'Sağ ön çamurluk'], ['sag-on-kapi', 'Sağ ön kapı'], ['sag-arka-kapi', 'Sağ arka kapı'], ['sag-arka-camurluk', 'Sağ arka çamurluk']];
+  var PARCA_DURUM = [['', 'Belirtilmedi'], ['orijinal', 'Orijinal'], ['lokal', 'Lokal boyalı'], ['boyali', 'Boyalı'], ['degisen', 'Değişen']];
+  var DONANIM = [
+    ['Güvenlik', ['ABS', 'ESP', 'Yokuş kalkış desteği', 'Şerit takip', 'Kör nokta uyarısı', 'Isofix', 'Yan hava yastıkları']],
+    ['Konfor', ['Klima', 'Otomatik klima', 'Hız sabitleyici', 'Adaptif hız sabitleyici', 'Isıtmalı koltuk', 'Deri koltuk', 'Anahtarsız giriş', 'Start/Stop', 'Elektrikli koltuk']],
+    ['Multimedya', ['Dokunmatik ekran', 'Bluetooth', 'Apple CarPlay / Android Auto', 'Navigasyon', 'Geri görüş kamerası', 'Dijital gösterge']],
+    ['Dış donanım', ['LED far', 'Sis farı', 'Alaşım jant', 'Cam tavan / Sunroof', 'Park sensörü', 'Katlanır ayna', 'Çeki demiri', 'LPG']]
+  ];
+  function durumAd(v) { return (PARCA_DURUM.find(function (d) { return d[0] === (v || ''); }) || PARCA_DURUM[0])[1]; }
+  function ekspertizSema(eks, duzenle) {
+    eks = eks || {}; var et = duzenle ? 'button' : 'div';
+    return '<div class="sema">' + PARCALAR.map(function (p) { var d = eks[p[0]] || ''; return '<' + et + (duzenle ? ' type="button" data-is="parca" data-p="' + p[0] + '"' : '') + ' class="parca p-' + p[0] + ' d-' + (d || 'yok') + '"><b>' + p[1] + '</b><span>' + durumAd(d) + '</span></' + et + '>'; }).join('') + '</div>';
+  }
+  function ekspertizVar(a) { return !!a.eks && Object.keys(a.eks).some(function (p) { return a.eks[p]; }); }
+
+  /* Form: talebi kaydeder ve hazır metinle WhatsApp'ı açar (site statik olduğu için mesaj firmaya bu yolla ulaşır) */
+  function formGonder(form, talep, satirlar) {
+    Store.talepEkle(talep);
+    var href = waHref(satirlar.filter(Boolean).join('\n')); var b = form.querySelector('.bildirim');
+    b.innerHTML = 'Mesajınız WhatsApp\'ta hazır; göndermeniz yeterli. Açılmadıysa <a href="' + kacis(href) + '" target="_blank" rel="noopener"><u>buraya dokunun</u></a>.';
+    b.classList.add('goster'); form.reset(); window.open(href, '_blank', 'noopener');
+  }
+  function sayiAl(s) { return +String(s || '').replace(/\D/g, '') || 0; }
+  function sayiBicim(s) { var n = String(s || '').replace(/\D/g, ''); return n ? new Intl.NumberFormat('tr-TR').format(+n) : ''; }
+  document.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-sayi')) e.target.value = sayiBicim(e.target.value); });
+
   function baslat(aktif) { ustbar(aktif); altbar(); footer(); whatsappYuzen(); gorunum(); }
-  return { A: A, I: I, KOK: KOK, fiyat: fiyat, km: km, telHref: telHref, waHref: waHref, haritaHref: haritaHref, kacis: kacis, baslik: baslik, kucukRef: kucukRef, yol: yol, aracKart: aracKart, fotolariCoz: fotolariCoz, gorunum: gorunum, baslat: baslat, logo: logo };
+  return { A: A, I: I, KOK: KOK, fiyat: fiyat, km: km, PARCALAR: PARCALAR, PARCA_DURUM: PARCA_DURUM, DONANIM: DONANIM, durumAd: durumAd, ekspertizSema: ekspertizSema, ekspertizVar: ekspertizVar, formGonder: formGonder, sayiAl: sayiAl, sayiBicim: sayiBicim, telNo: telNo, waKisi: waKisi, telHref: telHref, waHref: waHref, haritaHref: haritaHref, kacis: kacis, baslik: baslik, kucukRef: kucukRef, yol: yol, aracKart: aracKart, fotolariCoz: fotolariCoz, gorunum: gorunum, baslat: baslat, logo: logo };
 })();

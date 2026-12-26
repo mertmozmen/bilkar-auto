@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aracınızı Satın veya Takas Edin | Bilkar Auto</title>
+<meta name="description" content="Aracınızın bilgilerini gönderin, Bilkar Auto değerlendirip size dönsün. Ankara Otonomi, alım ve takas.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css?v=4">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+</head>
+<body>
+<header id="ustbar"></header>
+<div id="mobil-menu" class="mobil-menu"></div>
+<main>
+  <div class="ic sayfa-bas">
+    <span class="ust">Alım ve takas</span>
+    <h1>Aracınızı satın</h1>
+    <p>Aracınızın bilgilerini yazın, mesajınız WhatsApp'ta hazır açılsın. Fotoğrafları da aynı konuşmadan gönderebilirsiniz.</p>
+  </div>
+  <div class="ic ikili" style="padding-bottom:80px">
+    <form class="form pano-form" id="sat">
+      <fieldset class="tam secim"><legend>Ne yapmak istiyorsunuz?</legend><label><input type="radio" name="islem" value="Satış" checked> Satmak</label><label><input type="radio" name="islem" value="Takas"> Takas etmek</label></fieldset>
+      <label class="alan">Marka<input name="marka" required></label>
+      <label class="alan">Model ve paket<input name="model" required></label>
+      <label class="alan">Yıl<input name="yil" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="4 haneli yıl" required></label>
+      <label class="alan">Kilometre<input name="km" inputmode="numeric" data-sayi required></label>
+      <label class="alan">Yakıt<select name="yakit"><option>Benzin</option><option>Dizel</option><option>Benzin &amp; LPG</option><option>Hibrit</option><option>Elektrik</option></select></label>
+      <label class="alan">Vites<select name="vites"><option>Manuel</option><option>Otomatik</option><option>Yarı otomatik</option></select></label>
+      <label class="alan">Beklediğiniz fiyat (₺)<input name="beklenti" inputmode="numeric" data-sayi placeholder="İsteğe bağlı"></label>
+      <label class="alan" id="takas-alan" hidden>İstediğiniz araç<input name="istenen" placeholder="Örn. 2020 üstü SUV"></label>
+      <label class="alan tam">Boya, değişen, hasar ve notlar<textarea name="mesaj"></textarea></label>
+      <label class="alan">Adınız<input name="ad" autocomplete="name" required></label>
+      <label class="alan">Telefon<input name="tel" type="tel" autocomplete="tel" required placeholder="05__ ___ __ __"></label>
+      <div class="tam"><button class="btn btn-ana" type="submit">WhatsApp ile gönder</button></div>
+      <div class="bildirim tam" id="bildirim" aria-live="polite"></div>
+    </form>
+    <aside class="sat-kutu">
+      <h3>Yanınızda bulunsun</h3>
+      <ul><li>Ruhsat</li><li>Varsa ekspertiz raporu</li><li>Bakım kayıtları</li><li>Yedek anahtar</li></ul>
+      <hr>
+      <h3>Doğrudan arayın</h3>
+      <a class="btn btn-ana" id="tel" href="#"></a>
+      <p id="adres"></p>
+    </aside>
+  </div>
+</main>
+<footer id="footer"></footer>
+<nav id="mbar" class="mbar"></nav>
+<script src="assets/js/veri.js?v=4"></script>
+<script src="assets/js/store.js?v=4"></script>
+<script src="assets/js/ui.js?v=4"></script>
+<script>
+(function () {
+  var A = UI.A, k = UI.kacis, F = document.getElementById('sat'), T = document.getElementById('takas-alan');
+  var t = document.getElementById('tel'); t.href = UI.telHref(A.tel1); t.innerHTML = UI.I.tel + ' ' + k(A.tel1);
+  document.getElementById('adres').innerHTML = k(A.adres) + '<br>' + k(A.adres2);
+  function takas() { T.hidden = F.islem.value !== 'Takas'; }
+  F.addEventListener('change', takas); F.addEventListener('reset', function () { setTimeout(takas); });
+  F.addEventListener('submit', function (e) {
+    e.preventDefault(); var g = function (n) { return String(F[n].value || '').trim(); }; var tk = g('islem') === 'Takas';
+    var arac = [g('yil'), g('marka'), g('model')].join(' ');
+    var ayr = g('km') + ' km, ' + g('yakit') + ', ' + g('vites') + (g('beklenti') ? '\nBeklenen fiyat: ' + g('beklenti') + ' ₺' : '') + (tk && g('istenen') ? '\nİstenen araç: ' + g('istenen') : '') + (g('mesaj') ? '\n' + g('mesaj') : '');
+    UI.formGonder(F, { tur: 'satis', konu: tk ? 'Takas teklifi' : 'Araç satmak istiyor', arac: arac, ad: g('ad'), tel: g('tel'), mesaj: ayr }, ['Merhaba, aracımı ' + (tk ? 'takas etmek' : 'satmak') + ' istiyorum.', arac, ayr, 'Ad: ' + g('ad'), 'Telefon: ' + g('tel')]);
+  });
+  UI.baslat('arac-sat');
+})();
+</script>
+</body>
+</html>

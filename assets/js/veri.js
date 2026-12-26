@@ -20,9 +20,31 @@ window.BILKAR_SEED = {
     sahibinden: "",
     heroUst: "Ankara · Otonomi · 1971'den beri",
     heroBaslik: "Üç kuşaktır aynı sözün arkasındayız.",
-    heroAlt: "1971'de Elmadağ'daki Tofaş bayiliğiyle başlayan yolculuk bugün Otonomi'deki vitrinimizde sürüyor. Doğru araç, açık bilgi ve sözünün arkasında duran bir aile.",
+    heroAlt: "1971'de Elmadağ'da Tofaş bayiliğiyle başladık; 1990'dan itibaren Türkiye'de üretilen hafif ticari ve binek araçların spot pazarlamasını ve 0 km satışını yaptık. Bugün Otonomi'deki vitrinimizde ikinci el araç satışına devam ediyoruz.",
     kisaMetin: "Bilkar Auto, Ankara Otonomi'de Murat Bilecen ve oğlu Bahri Bilecen tarafından yönetilen, 1971'den beri otomotivin içinde olan bir aile şirketidir. Vitrinimizdeki her araç ekspertiz raporuyla, geçmişi ve fiyatı açıkça anlatılarak teslim edilir.",
     duyuru: ""
+  },
+  icerik: {
+    tarihce: [
+      {yil:"1971", baslik:"Türkiye'nin 003 numaralı Tofaş bayisi", kisa:"Dilek Ticaret, Elmadağ'da Tofaş yetkili bayisi olarak açılır; Murat 124 ve BMC satışı.", metin:"Bahri Bilecen, Tofaş'ın ilk bayilerinden biri olarak Elmadağ'da Dilek Ticaret'i açtı. Oğlu Murat o sırada on bir yaşındaydı ve çıraklığa bu dükkânda başladı.", foto:"assets/img/tarihce/1971-dukkan.jpg", altyazi:"1971 · Dilek Ticaret, Elmadağ. Vitrinde Murat 124, tabelada BMC kamyon ve pikapları"},
+      {yil:"1989", baslik:"Bilkar Otomotiv kurulur", kisa:"Murat Bilecen, Bilkar Otomotiv'i kurar.", metin:"Gazi Üniversitesi'nden mezun olan Murat Bilecen, babasının dükkânında öğrendiği işi kendi firmasında sürdürmek üzere Bilkar Otomotiv'i kurdu.", foto:"", altyazi:""},
+      {yil:"1990", baslik:"Spot pazarlama ve 0 km araç satışı", kisa:"Türkiye'de üretilen tüm hafif ticari ve binek araçların spot pazarlaması ve 0 km araç satışı başlar.", metin:"Bilkar, 1990'dan itibaren Türkiye'de üretilen tüm hafif ticari ve binek araçların spot pazarlamasını ve 0 km araç satışını yapar.", foto:"assets/img/tarihce/1990-ormak.jpg", altyazi:"1990 · Tofaş-Fiat ORMAK A.Ş. yetkili bayileri ve satış müdürleri"},
+      {yil:"2016", baslik:"Spot dönemi sona erer", kisa:"Spot araç pazarlaması biter; ikinci el araç satışı sürer.", metin:"1990'da başlayan spot araç pazarlaması 2016'da sona erdi. Bilkar, ikinci el araç satışıyla yoluna devam etti.", foto:"assets/img/tarihce/2016-bil-kar.jpg", altyazi:"2016 · Bil-Kar"},
+      {yil:"Bugün", baslik:"İkinci el araç satışı devam ediyor", kisa:"Otonomi D6 Blok'ta ikinci el araç satışı devam etmektedir.", metin:"Murat Bilecen ve oğlu Bahri Bilecen, Ankara Otonomi D6 Blok'taki vitrinde ikinci el araç satışını birlikte sürdürüyor.", foto:"assets/img/tarihce/otonomi-vitrin.jpg", altyazi:"Bugün · Otonomi D6 Blok, Akyurt"}
+    ],
+    hizmetler: [
+      {ikon:"kalkan", baslik:"Ekspertiz raporu", metin:"Boya, değişen ve hasar kaydı ilk görüşmede açıkça paylaşılır. Raporu aracın başında birlikte inceleyebilirsiniz."},
+      {ikon:"el", baslik:"Açık fiyat", metin:"İlanda yazan fiyat geçerlidir. Masraf ve işlem adımlarını baştan konuşuruz."},
+      {ikon:"takas", baslik:"Takas", metin:"Mevcut aracınızı değerlendirir, aradaki farkı birlikte planlarız."},
+      {ikon:"banka", baslik:"Kredi desteği", metin:"Taşıt kredisi başvurusunda gereken evrak ve adımlarda yardımcı oluruz."}
+    ],
+    sss: [
+      {soru:"Araçları görmek için randevu gerekiyor mu?", cevap:"Hayır. Çalışma saatleri içinde Otonomi D6 Blok'taki vitrinimize gelebilirsiniz. Belirli bir araç için geliyorsanız önce aramanızı öneririz; araç o gün test sürüşünde ya da satılmış olabilir."},
+      {soru:"Takas yapıyor musunuz?", cevap:"Evet. Aracınızın marka, model, yıl ve kilometresini “Aracınızı Satın” sayfasından gönderin ya da aracınızla birlikte gelin."},
+      {soru:"Ekspertiz raporunu görebilir miyim?", cevap:"Evet. İlgilendiğiniz aracın ekspertiz bilgisini görüşmede paylaşırız."},
+      {soru:"Krediyle araç alabilir miyim?", cevap:"Kredi kararı bankaya aittir. Başvuruda gereken evrak ve adımlar için size yardımcı oluruz."},
+      {soru:"Aradığım araç vitrinde yok, ne yapabilirim?", cevap:"Aradığınız aracı ve bütçenizi bize yazın. Uygun bir araç geldiğinde haber verelim."}
+    ]
   },
   araclar: [
     {id:"4025", kategori:"suv", marka:"Nissan", model:"Qashqai", paket:"1.3 DIG-T Sky Pack", yil:2024, km:33000, yakit:"Benzin", vites:"Otomatik", renk:"Füme", kasa:"SUV", motor:"1.3", guc:"140 hp", fiyat:2350000, durum:"vitrinde", one:true, fotolar:["assets/img/araclar/4025.jpg"], aciklama:"33.000 km'de, hatasız, boyasız. Tek elden, bakımları yetkili serviste yapılmış. Sky Pack donanım: cam tavan, 360° kamera, ProPILOT sürüş desteği.", ilce:"Akyurt"},

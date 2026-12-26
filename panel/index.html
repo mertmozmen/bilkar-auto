@@ -6,16 +6,16 @@
 <title>Yönetim Paneli | Bilkar Auto</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="panel.css?v=2">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=4">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+<link rel="stylesheet" href="panel.css?v=4">
 </head>
 <body data-kok="../" class="panel-govde">
 <div id="giris" class="giris">
   <form class="giris-kutu" id="giris-form">
     <a class="logo" href="../index.html"><span class="ad">BİLKAR</span><span class="alt"><b>AUTO</b><span>Yönetim</span></span></a>
     <h1>Yönetim paneli</h1>
-    <p class="soluk kucuk">Araçları, iletişim bilgilerini ve site metinlerini buradan güncelleyin.</p>
+    <p class="soluk kucuk">Araçlar, satışlar, talepler ve site içeriği.</p>
     <label class="alan">Şifre<input type="password" id="giris-sifre" autocomplete="current-password" autofocus></label>
     <div class="hata" id="giris-hata">Şifre hatalı.</div>
     <button class="btn btn-ana" type="submit" style="width:100%">Giriş yap</button>
@@ -29,26 +29,30 @@
       <a href="#ozet" data-g="ozet">Özet</a>
       <a href="#araclar" data-g="araclar">Araçlar</a>
       <a href="#arac/yeni" data-g="yeni">Yeni araç</a>
-      <a href="#talepler" data-g="talepler">Talepler <span class="say" id="talep-say"></span></a>
+      <a href="#talepler" data-g="talepler">Talepler <span class="say"></span></a>
+      <a href="#satislar" data-g="satislar">Satışlar</a>
+      <a href="#icerik" data-g="icerik">Site içeriği</a>
       <a href="#ayarlar" data-g="ayarlar">Ayarlar</a>
     </nav>
     <div class="yan-alt">
       <a class="btn btn-cerceve btn-k" href="../index.html" target="_blank" rel="noopener">Siteyi aç ↗</a>
-      <button class="btn btn-cerceve btn-k" id="cikis">Çıkış</button>
+      <button class="btn btn-cerceve btn-k" data-is="cikis">Çıkış</button>
     </div>
   </aside>
   <div class="icerik">
-    <div class="demo-bant" id="demo-bant">Demo modu: değişiklikler yalnızca bu tarayıcıda saklanır. Canlı yayında veriler sunucuda tutulacak.</div>
+    <div class="demo-bant" id="demo-bant">Demo modu: değişiklikler yalnızca bu tarayıcıda saklanır, siteye giren diğer kişiler görmez.</div>
     <div id="gorunum"></div>
   </div>
   <nav class="panel-mbar">
-    <a href="#ozet" data-g="ozet">Özet</a><a href="#araclar" data-g="araclar">Araçlar</a><a href="#arac/yeni" data-g="yeni">+ Araç</a><a href="#talepler" data-g="talepler">Talepler</a><a href="#ayarlar" data-g="ayarlar">Ayarlar</a>
+    <a href="#ozet" data-g="ozet">Özet</a><a href="#araclar" data-g="araclar">Araçlar</a><a href="#arac/yeni" data-g="yeni">+ Araç</a><a href="#talepler" data-g="talepler">Talepler <span class="say"></span></a><button type="button" id="mbar-menu" data-is="menu">Menü</button>
   </nav>
 </div>
-<div class="tost" id="tost"></div>
-<script src="../assets/js/veri.js"></script>
-<script src="../assets/js/store.js"></script>
-<script src="../assets/js/ui.js"></script>
-<script src="panel.js"></script>
+<dialog id="pencere" class="pencere"></dialog>
+<div class="tost" id="tost" role="status"></div>
+<div id="yazdir"></div>
+<script src="../assets/js/veri.js?v=4"></script>
+<script src="../assets/js/store.js?v=4"></script>
+<script src="../assets/js/ui.js?v=4"></script>
+<script src="panel.js?v=4"></script>
 </body>
 </html>
