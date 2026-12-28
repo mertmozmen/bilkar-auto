@@ -15,7 +15,7 @@ window.BILKAR_SEED = {
     harita: "Otonomi Oto Galericileri Sitesi D6 Blok No:24 Saracalar Akyurt Ankara",
     saatler: [["Pazartesi – Cumartesi", "09:00 – 18:00"], ["Pazar", "Kapalı"]],
     facebook: "https://www.facebook.com/p/Bilkar-oto-100040969676312/",
-    instagram: "",
+    instagram: "https://www.instagram.com/bilkarotomotiv/",
     otonomi: "https://bilkarotomotiv.otonomi.com/",
     sahibinden: "",
     heroUst: "Ankara · Otonomi · 1971'den beri",

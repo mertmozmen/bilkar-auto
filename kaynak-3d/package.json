@@ -1,0 +1,1 @@
+{"name":"bilkar-3d","private":true,"scripts":{"build":"esbuild 3d.js --bundle --minify --format=iife --target=es2019 --outfile=../assets/js/bilkar-3d.js --legal-comments=none"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"*"}}

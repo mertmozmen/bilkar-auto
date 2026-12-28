@@ -43,12 +43,20 @@ window.UI = (function () {
     if (A.duyuru && !document.getElementById('duyuru')) { var dy = document.createElement('div'); dy.id = 'duyuru'; dy.className = 'duyuru'; dy.textContent = A.duyuru; h.parentNode.insertBefore(dy, h); }
     var links = sayfalar.map(function (s) { return '<a href="' + KOK + s[1] + '"' + (aktif === s[0] ? ' class="aktif"' : '') + '>' + s[2] + '</a>'; }).join('');
     h.className = 'ustbar';
-    h.innerHTML = '<div class="ic">' + logo() + '<nav class="menu">' + links + '</nav><div class="ustbar-sag"><a class="btn btn-koyu btn-k" href="' + telHref(A.tel1) + '">' + I.tel + kacis(A.tel1) + '</a><button class="hamburger" aria-label="Menü" id="hamburger">' + I.menu + '</button></div></div>';
+    var y = kurulusYili();
+    h.innerHTML = '<div class="ic"><div class="marka-alan"><button type="button" class="madalya" id="madalya" aria-label="' + y.yil + '. yıl madalyası, hizmet ve güven, 1971 – ' + y.simdi + '"></button>' + logo() + '</div><nav class="menu">' + links + '</nav><div class="ustbar-sag"><a class="btn btn-koyu btn-k" href="' + telHref(A.tel1) + '">' + I.tel + kacis(A.tel1) + '</a><button class="hamburger" aria-label="Menü" id="hamburger">' + I.menu + '</button></div></div>';
     var m = document.getElementById('mobil-menu');
     if (m) {
       m.innerHTML = '<a href="' + KOK + 'index.html">Ana Sayfa</a>' + links + '<a class="btn btn-ana" href="' + telHref(A.tel1) + '">' + I.tel + ' ' + kacis(A.tel1) + '</a><a class="btn btn-wa" href="' + waHref('Merhaba, araçlarınız hakkında bilgi almak istiyorum.') + '" target="_blank" rel="noopener">' + I.wa + ' WhatsApp ile yazın</a>';
       document.getElementById('hamburger').addEventListener('click', function () { var acik = m.classList.toggle('acik'); this.innerHTML = acik ? I.kapat : I.menu; document.body.style.overflow = acik ? 'hidden' : ''; });
     }
+  }
+  /* Üst bardaki dönen altın madalya; 3D dosyası sayfa açıldıktan sonra yüklenir */
+  function madalya() {
+    var m = document.getElementById('madalya'); if (!m || m.dataset.on) return;
+    function kur() { if (!m.dataset.on && window.Bilkar3D) { m.dataset.on = 1; Bilkar3D.madalya(m, kurulusYili()); } }
+    if (window.Bilkar3D) return kur();
+    var s = document.createElement('script'); s.src = KOK + 'assets/js/bilkar-3d.js?v=4'; s.onload = kur; document.body.appendChild(s);
   }
   function altbar() {
     var n = document.getElementById('mbar'); if (!n) return;
@@ -119,6 +127,8 @@ window.UI = (function () {
   function sayiBicim(s) { var n = String(s || '').replace(/\D/g, ''); return n ? new Intl.NumberFormat('tr-TR').format(+n) : ''; }
   document.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-sayi')) e.target.value = sayiBicim(e.target.value); });
 
-  function baslat(aktif) { ustbar(aktif); altbar(); footer(); whatsappYuzen(); gorunum(); }
-  return { A: A, I: I, KOK: KOK, fiyat: fiyat, km: km, PARCALAR: PARCALAR, PARCA_DURUM: PARCA_DURUM, DONANIM: DONANIM, durumAd: durumAd, ekspertizSema: ekspertizSema, ekspertizVar: ekspertizVar, formGonder: formGonder, sayiAl: sayiAl, sayiBicim: sayiBicim, telNo: telNo, waKisi: waKisi, telHref: telHref, waHref: waHref, haritaHref: haritaHref, kacis: kacis, baslik: baslik, kucukRef: kucukRef, yol: yol, aracKart: aracKart, fotolariCoz: fotolariCoz, gorunum: gorunum, baslat: baslat, logo: logo };
+  /* 1971'den beri kaçıncı yıl: 2027'de 56, sonra her yılbaşında kendiliğinden artar */
+  function kurulusYili() { var s = Math.max(2027, new Date().getFullYear()); return { yil: s - 1971, simdi: s }; }
+  function baslat(aktif) { ustbar(aktif); altbar(); footer(); whatsappYuzen(); gorunum(); if (!document.documentElement.classList.contains('acilista')) { if (document.readyState === 'complete') madalya(); else window.addEventListener('load', madalya); } }
+  return { kurulusYili: kurulusYili, madalya: madalya, A: A, I: I, KOK: KOK, fiyat: fiyat, km: km, PARCALAR: PARCALAR, PARCA_DURUM: PARCA_DURUM, DONANIM: DONANIM, durumAd: durumAd, ekspertizSema: ekspertizSema, ekspertizVar: ekspertizVar, formGonder: formGonder, sayiAl: sayiAl, sayiBicim: sayiBicim, telNo: telNo, waKisi: waKisi, telHref: telHref, waHref: waHref, haritaHref: haritaHref, kacis: kacis, baslik: baslik, kucukRef: kucukRef, yol: yol, aracKart: aracKart, fotolariCoz: fotolariCoz, gorunum: gorunum, baslat: baslat, logo: logo };
 })();

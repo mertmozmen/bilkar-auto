@@ -10,9 +10,17 @@
 <meta property="og:image" content="https://mertmozmen.github.io/bilkar-auto/assets/img/tarihce/otonomi-vitrin.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css?v=4">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
+<script>
+/* Açılış: oturumda bir kez. "Hareketi azalt" ya da veri tasarrufu açıksa oynamaz. Tekrar görmek için adrese ?acilis ekleyin. */
+(function(){try{var z=/[?&]acilis/.test(location.search),c=navigator.connection||{};
+if(!z&&(sessionStorage.getItem('bilkar.acilis')||c.saveData||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+sessionStorage.setItem('bilkar.acilis','1');document.documentElement.classList.add('acilista')}catch(e){}})();
+</script>
 </head>
 <body>
+<div class="acilis" id="acilis" role="presentation"><div class="perde"></div><canvas aria-hidden="true"></canvas><p>1971'den beri</p><button type="button">Geç</button></div>
+<script>if(!document.documentElement.classList.contains('acilista'))document.getElementById('acilis').remove();</script>
 <header id="ustbar"></header>
 <div id="mobil-menu" class="mobil-menu"></div>
 <main>
@@ -43,11 +51,13 @@
     </div>
   </form>
   <section class="rakamlar">
-    <div><b>1971</b><span>Elmadağ'da Tofaş bayiliğiyle başlangıç</span></div>
+    <div><b><span class="say" id="rakam-yil">56</span>. yıl</b><span>1971'de Elmadağ'da Tofaş bayiliğiyle başladık</span></div>
     <div><b>1990</b><span>Spot pazarlama ve 0 km araç satışı başlar</span></div>
     <div><b id="rakam-arac">22</b><span>Araç şu an vitrinde</span></div>
     <div><b>Otonomi</b><span>D6 Blok, Akyurt / Ankara</span></div>
   </section>
+
+  <nav class="marka-serit" id="marka-serit" aria-label="Vitrindeki markalar"></nav>
 
   <section class="bolum">
     <div class="ic">
@@ -62,15 +72,25 @@
 
   <section class="bolum koyu-bolum">
     <div class="ic tarihce ust-hiza">
-      <figure class="foto gorunum" style="margin:0">
-        <img src="assets/img/tarihce/1971-murat124.jpg" alt="1971, Dilek Ticaret. Türkiye'nin 003 numaralı Tofaş bayisi" loading="lazy">
-        <figcaption>1971 · Dilek Ticaret, Elmadağ. Türkiye'nin 003 numaralı Tofaş bayisi</figcaption>
-      </figure>
+      <figure class="foto yapiskan gorunum" style="margin:0" id="tarih-foto"></figure>
       <div class="gorunum">
         <span class="ust">Tarihçe</span>
         <h2>1971'den bugüne aynı aile</h2>
         <ul class="zaman" id="zaman"></ul>
         <a class="btn btn-beyaz" href="hakkimizda.html" style="margin-top:8px">Tarihçenin tamamı</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" style="padding-bottom:0">
+    <div class="ic">
+      <div class="bolum-baslik gorunum"><div><span class="ust">Otonomi D6 Blok</span><h2>Vitrinden kareler</h2></div><a class="btn btn-cerceve" id="yol3" href="#" target="_blank" rel="noopener">Yol tarifi alın</a></div>
+      <div class="kareler gorunum">
+        <figure class="k1"><img src="assets/img/tarihce/otonomi-vitrin.jpg" alt="Bilkar'ın Otonomi'deki vitrini" loading="lazy"><figcaption>Vitrinimiz</figcaption></figure>
+        <figure class="k2"><img src="assets/img/vitrin/clio-bahri.jpg" alt="Bahri Bilecen, vitrindeki Renault Clio'nun yanında" loading="lazy"><figcaption>Bahri Bilecen</figcaption></figure>
+        <figure class="k3"><img src="assets/img/vitrin/showroom.jpg" alt="Bilkar showroom'unda bir araç" loading="lazy"><figcaption>Showroom</figcaption></figure>
+        <figure class="k4"><img src="assets/img/tarihce/otonomi-ic.jpg" alt="Showroom'un içi" loading="lazy"><figcaption>İçeriden</figcaption></figure>
+        <figure class="k5"><img src="assets/img/vitrin/far.jpg" alt="Araç farı yakın çekim" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -85,6 +105,25 @@
         <li><b>Raporu inceleyin</b><p>Ekspertiz ve hasar bilgisini birlikte gözden geçirelim.</p></li>
         <li><b>Noterde devralın</b><p>Ödeme ve evrak tamamlanınca noter satışıyla aracı teslim alın.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="bolum" style="padding-top:0">
+    <div class="ic">
+      <form class="taksit gorunum" id="taksit">
+        <div class="taksit-sol">
+          <span class="ust">Kredi</span><h2>Aylık taksiti hesaplayın</h2>
+          <label class="alan">Araç<select id="t-arac"></select></label>
+          <div class="form">
+            <label class="alan">Peşinat (₺)<input id="t-pesin" inputmode="numeric" data-sayi></label>
+            <label class="alan">Aylık faiz (%)<input id="t-faiz" inputmode="decimal" placeholder="Bankanızın oranı"></label>
+          </div>
+          <label class="alan"><span>Vade: <b id="t-vade-y"></b></span><input type="range" id="t-vade" min="3" max="48" step="3" value="12"></label>
+        </div>
+        <div class="taksit-sag" aria-live="polite"><span>Aylık taksit</span><b id="t-sonuc">—</b><p id="t-ayrinti"></p>
+          <a class="btn btn-wa" id="t-wa" href="#" target="_blank" rel="noopener"></a>
+          <small>Yaklaşık hesaptır; vergi ve banka masrafları dahil değildir. Kredi oranı, vadesi ve onayı bankaya aittir.</small></div>
+      </form>
     </div>
   </section>
 
@@ -118,9 +157,10 @@
 </main>
 <footer id="footer"></footer>
 <nav id="mbar" class="mbar"></nav>
-<script src="assets/js/veri.js?v=4"></script>
+<script src="assets/js/veri.js?v=5"></script>
 <script src="assets/js/store.js?v=4"></script>
-<script src="assets/js/ui.js?v=4"></script>
+<script src="assets/js/ui.js?v=8"></script>
+<script src="assets/js/bilkar-3d.js?v=4" defer></script>
 <script>
 (function () {
   var A = UI.A;
@@ -145,13 +185,52 @@
   var vit = Store.vitrin().filter(function (a) { return a.durum !== 'satildi'; });
   document.getElementById('rakam-arac').textContent = vit.length;
   document.getElementById('hizmetler').innerHTML = (IC.hizmetler || []).map(function (h) { return '<div class="ozellik"><div class="ikon">' + (UI.I[h.ikon] || UI.I.kalkan) + '</div><h3>' + k(h.baslik) + '</h3><p>' + k(h.metin) + '</p></div>'; }).join('');
-  document.getElementById('zaman').innerHTML = (IC.tarihce || []).map(function (t) { return '<li><b>' + k(t.yil) + '</b><p>' + k(t.kisa || t.metin) + '</p></li>'; }).join('');
+  /* Tarihçe: yıla dokununca fotoğraf değişir */
+  (function () {
+    var T = IC.tarihce || [], ul = document.getElementById('zaman'), fg = document.getElementById('tarih-foto'), ft = T.filter(function (t) { return t.foto; });
+    ul.classList.add('secmeli');
+    ul.innerHTML = T.map(function (t, i) { return '<li><button type="button" data-i="' + i + '"><b>' + k(t.yil) + '</b><strong>' + k(t.baslik) + '</strong><p>' + k(t.kisa || t.metin) + '</p></button></li>'; }).join('');
+    fg.innerHTML = ft.map(function (t) { return '<img src="' + k(UI.yol(t.foto)) + '" alt="' + k(t.altyazi || t.baslik) + '" loading="lazy">'; }).join('') + '<figcaption></figcaption>';
+    function sec(i) {
+      Array.prototype.forEach.call(ul.children, function (li, j) { li.classList.toggle('secili', j === i); li.firstChild.setAttribute('aria-pressed', j === i); });
+      var j = i; while (j > 0 && !T[j].foto) j--; var n = ft.indexOf(T[j]); if (n < 0) return;
+      Array.prototype.forEach.call(fg.querySelectorAll('img'), function (m, q) { m.classList.toggle('on', q === n); }); fg.querySelector('figcaption').textContent = T[j].altyazi || T[j].baslik;
+    }
+    ul.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { dur = true; sec(+b.dataset.i); } });
+    var dur = false, s = 0, gor = false; if (T.length) sec(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { gor = e[0].isIntersecting; }, { threshold: .4 }).observe(fg);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { if (dur || !gor || !T.length) return; s = (s + 1) % T.length; sec(s); }, 4500);
+  })();
   document.getElementById('sss').innerHTML = (IC.sss || []).map(function (s) { return '<details><summary>' + k(s.soru) + '</summary><p>' + k(s.cevap) + '</p></details>'; }).join('');
   document.getElementById('adres').innerHTML = k(A.adres) + '<br>' + k(A.adres2);
   document.getElementById('yol2').href = UI.haritaHref();
   document.getElementById('saatler').innerHTML = (A.saatler || []).map(function (s) { return '<div><span>' + k(s[0]) + '</span><b>' + k(s[1]) + '</b></div>'; }).join('');
   var markalar = {}; vit.forEach(function (a) { markalar[a.marka] = 1; });
   document.getElementById('h-marka').insertAdjacentHTML('beforeend', Object.keys(markalar).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (m) { return '<option>' + k(m) + '</option>'; }).join(''));
+  /* Marka şeridi: yalnız vitrinde olan markalar */
+  (function () {
+    var m = {}; vit.forEach(function (a) { m[a.marka] = (m[a.marka] || 0) + 1; });
+    var l = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }), n = document.getElementById('marka-serit'); if (!l.length) { n.remove(); return; }
+    var s = l.map(function (x) { return '<a href="araclar.html?marka=' + encodeURIComponent(x) + '">' + k(x) + '<sup>' + m[x] + '</sup></a>'; }).join('');
+    n.innerHTML = '<div class="akis"><div>' + s + '</div><div aria-hidden="true" class="kopya">' + s.replace(/<a /g, '<a tabindex="-1" ') + '</div></div>';
+  })();
+  /* Taksit hesabı */
+  (function () {
+    var g = function (i) { return document.getElementById(i); }, L = vit.filter(function (a) { return a.fiyat; }), f = g('taksit'); if (!L.length) { f.closest('section').remove(); return; }
+    g('t-arac').innerHTML = L.map(function (a, i) { return '<option value="' + i + '">' + k(UI.baslik(a)) + ' · ' + UI.fiyat(a.fiyat) + '</option>'; }).join('');
+    function pesin() { g('t-pesin').value = UI.sayiBicim(Math.round(L[+g('t-arac').value].fiyat / 2)); }
+    function hesap() {
+      var a = L[+g('t-arac').value], p = Math.min(a.fiyat, UI.sayiAl(g('t-pesin').value)), an = a.fiyat - p, n = +g('t-vade').value, ham = g('t-faiz').value.trim().replace(',', '.'), r = parseFloat(ham) / 100, var_ = ham !== '' && r >= 0 && r < .2;
+      g('t-vade-y').textContent = n + ' ay';
+      var ay = var_ ? (r ? an * r / (1 - Math.pow(1 + r, -n)) : an / n) : 0;
+      g('t-sonuc').textContent = !var_ ? '—' : an ? UI.fiyat(Math.round(ay)) : '0 ₺';
+      g('t-ayrinti').textContent = 'Kredi tutarı ' + (an ? UI.fiyat(an) : '0 ₺') + (var_ ? ' · Toplam geri ödeme ' + (an ? UI.fiyat(Math.round(ay * n)) : '0 ₺') : ' · Taksiti görmek için bankanızın aylık faiz oranını yazın.');
+      g('t-wa').innerHTML = UI.I.wa + ' Bu araç için yazın';
+      g('t-wa').href = UI.waHref('Merhaba, ' + UI.baslik(a) + ' (' + UI.fiyat(a.fiyat) + ') için krediyle alım hakkında bilgi almak istiyorum. Peşinat: ' + (p ? UI.fiyat(p) : '0 ₺') + ', vade: ' + n + ' ay.');
+    }
+    g('t-arac').addEventListener('change', function () { pesin(); hesap(); }); f.addEventListener('input', hesap); f.addEventListener('submit', function (e) { e.preventDefault(); }); pesin(); hesap();
+  })();
+  document.getElementById('yol3').href = UI.haritaHref();
   var hf = document.getElementById('hizli');
   function hizliSay() { var kt = hf.kategori.value, m = hf.marka.value, f = +hf.enfiyat.value; var n = vit.filter(function (a) { return (!kt || a.kategori === kt) && (!m || a.marka === m) && (!f || (a.fiyat && a.fiyat <= f)); }).length; document.getElementById('h-ara').textContent = n ? n + ' aracı göster' : 'Uygun araç yok'; }
   hf.addEventListener('change', hizliSay); hizliSay();
@@ -159,6 +238,15 @@
   var one = vit.filter(function (a) { return a.one; }); if (one.length < 6) one = one.concat(vit.filter(function (a) { return !a.one; }).slice(0, 6 - one.length));
   var g = document.getElementById('one-cikanlar'); g.innerHTML = one.slice(0, 6).map(UI.aracKart).join('') || '<div class="bos">Vitrinde araç yok.</div>'; UI.fotolariCoz(g);
   UI.baslat('anasayfa');
+  /* 3D açılış ve yıl madalyası */
+  document.getElementById('rakam-yil').textContent = UI.kurulusYili().yil;
+  var ac = document.getElementById('acilis');
+  function kapat() { if (ac && ac.parentNode) ac.remove(); document.documentElement.classList.remove('acilista'); UI.madalya(); }
+  if (ac) setTimeout(function () { if (!ac.classList.contains('basladi')) kapat(); }, 5000); /* 3D yüklenemezse site beklemez */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Bilkar3D) { kapat(); return; }
+    if (ac && ac.parentNode) { try { Bilkar3D.acilis({ kap: ac, hedef: function () { var e = document.querySelector('#ustbar .logo .ad'); return e && e.getBoundingClientRect(); }, bitince: UI.madalya }); } catch (e) { kapat(); } }
+  });
 })();
 </script>
 </body>
